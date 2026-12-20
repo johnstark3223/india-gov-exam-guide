@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Menu } from "lucide-react";
+import { Calculator, Menu } from "lucide-react";
 import logo from "@/assets/govtexam-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +13,7 @@ export const NAV = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About Us" },
   { to: "/contact", label: "Contact Us" },
+  { to: "/marks-calculator", label: "Marks Calculator" },
 ] as const;
 
 export function Brand() {
@@ -25,37 +26,42 @@ export function Brand() {
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur-sm">
-      <div className="grid h-16 w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 sm:px-6 lg:px-10">
+    <header className="sticky top-0 z-40 border-b border-border bg-card/95 shadow-card backdrop-blur-sm">
+      <div className="grid h-16 w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-3 px-4 sm:px-6 lg:px-10">
         <Brand />
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
-          {NAV.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              activeOptions={{ exact: true, includeSearch: false }}
-              className="rounded-md px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[status=active]:bg-accent data-[status=active]:text-primary"
-            >
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="col-start-3 flex shrink-0 items-center gap-2">
+        <div className="flex items-center justify-end gap-2 lg:gap-3">
+          <nav
+            className="hidden items-center gap-0.5 rounded-full border border-border bg-background p-1 lg:flex"
+            aria-label="Main"
+          >
+            {NAV.map((n) => (
+              <Link
+                key={n.to}
+                to={n.to}
+                activeOptions={{ exact: true, includeSearch: false }}
+                className="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
+              >
+                {n.to === "/marks-calculator" && <Calculator className="size-4" />}
+                {n.label}
+              </Link>
+            ))}
+          </nav>
+          <span className="hidden h-6 w-px bg-border lg:block" aria-hidden />
           <nav className="flex items-center gap-2" aria-label="Account">
             <Button asChild variant="ghost" size="sm">
               <Link to="/login">Login</Link>
             </Button>
-            <Button asChild size="sm">
+            <Button asChild size="sm" className="rounded-full px-4">
               <Link to="/register">Register</Link>
             </Button>
           </nav>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="icon" className="md:hidden" aria-label="Menu">
+              <Button variant="outline" size="icon" className="lg:hidden" aria-label="Menu">
                 <Menu className="size-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-44">
+            <DropdownMenuContent align="end" className="w-48">
               {NAV.map((n) => (
                 <DropdownMenuItem key={n.to} asChild>
                   <Link to={n.to}>{n.label}</Link>
