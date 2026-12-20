@@ -1,0 +1,103 @@
+{
+  "source": "code-archive (govtexamindia-main.zip, Lovable TanStack Start project)",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "TanStack Start routes, components, data, tests",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "schema",
+      "source": "none: listings are sample records in src/data/exams.ts",
+      "outcome": "not_applicable",
+      "status": "verified_absent",
+      "next_action": null
+    },
+    {
+      "capability": "records",
+      "source": "none: no database, no record export",
+      "outcome": "not_applicable",
+      "status": "verified_absent",
+      "next_action": null
+    },
+    {
+      "capability": "auth identities",
+      "source": "none: /login and /register are demo forms that show 'Accounts are not active yet.'",
+      "outcome": "not_applicable",
+      "status": "verified_absent",
+      "next_action": null
+    },
+    {
+      "capability": "authorization",
+      "source": "none",
+      "outcome": "not_applicable",
+      "status": "verified_absent",
+      "next_action": null
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "two Lovable asset pointers owned by the source project (logo, exam-alerts image)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "external providers",
+      "source": "Google Fonts link; outbound links to social pages and iLovePDF/iLoveIMG tools",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "public endpoints",
+      "source": "/sitemap.xml server route, public/robots.txt",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "callbacks",
+      "source": "none",
+      "outcome": "not_applicable",
+      "status": "verified_absent",
+      "next_action": null
+    },
+    {
+      "capability": "webhooks",
+      "source": "none",
+      "outcome": "not_applicable",
+      "status": "verified_absent",
+      "next_action": null
+    },
+    {
+      "capability": "schedules",
+      "source": "none",
+      "outcome": "not_applicable",
+      "status": "verified_absent",
+      "next_action": null
+    },
+    {
+      "capability": "secrets",
+      "source": "none: no environment variables read",
+      "outcome": "not_applicable",
+      "status": "verified_absent",
+      "next_action": null
+    },
+    {
+      "capability": "cutover",
+      "source": "canonical, og:url, sitemap and robots point at https://govtexamindia.lovable.app",
+      "outcome": "preserve",
+      "status": "pending_user",
+      "next_action": "user decides whether this project takes over that address or gets a new one; update the site address if new"
+    },
+    {
+      "capability": "verification",
+      "source": "build, tests, browser check",
+      "outcome": "verify",
+      "status": "verified",
+      "next_action": null
+    }
+  ]
+}

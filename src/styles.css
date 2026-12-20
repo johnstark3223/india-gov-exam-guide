@@ -17,8 +17,6 @@
  * The design lives in this file: oklch color tokens on the shadcn variables
  * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
  * new tokens as needed, font tokens, and custom styles and animations.
- * --popover colours dropdown, select, menu and popover panels and follows --card;
- * --accent colours their highlighted item.
  *
  * The @theme inline block maps CSS custom properties to Tailwind utility
  * classes (e.g. --color-primary -> bg-primary, text-primary).
@@ -32,6 +30,13 @@
  */
 
 @theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --shadow-card: var(--elev-card);
+  --color-primary-glow: var(--primary-glow);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -76,25 +81,36 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  /* Light, navy-on-white palette: no black anywhere. */
+  /* #f8fafd, the owner's chosen page colour. */
+  --background: oklch(0.9844 0.0045 258.3);
+  --foreground: oklch(0.29 0.07 265);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.29 0.07 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.29 0.07 265);
+  --primary: oklch(0.45 0.16 264);
+  --primary-foreground: oklch(0.99 0.003 255);
+  --secondary: oklch(0.965 0.012 255);
+  --secondary-foreground: oklch(0.35 0.1 264);
+  --muted: oklch(0.965 0.008 255);
+  --muted-foreground: oklch(0.5 0.045 262);
+  --accent: oklch(0.95 0.03 260);
+  --accent-foreground: oklch(0.38 0.14 264);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.92 0.015 258);
+  --input: oklch(0.9 0.018 258);
+  --ring: oklch(0.6 0.13 264);
+  --primary-glow: oklch(0.62 0.15 285);
+  --gradient-hero: linear-gradient(120deg, var(--card) 45%, var(--accent));
+  --gradient-smart: linear-gradient(120deg, var(--primary), var(--primary-glow), var(--border));
+  --success: oklch(0.47 0.12 155);
+  --success-soft: oklch(0.955 0.04 155);
+  --warning: oklch(0.5 0.12 55);
+  --warning-soft: oklch(0.955 0.045 80);
+  --elev-card: 0 1px 2px color-mix(in oklab, var(--primary) 6%, transparent),
+    0 8px 24px -16px color-mix(in oklab, var(--primary) 25%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -116,8 +132,8 @@
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
   --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
   --primary: oklch(0.929 0.013 255.508);
   --primary-foreground: oklch(0.208 0.042 265.755);
   --secondary: oklch(0.279 0.041 260.031);
@@ -155,4 +171,37 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+/* Gentle entrance for each page so navigation feels smooth. */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@utility page-enter {
+  animation: page-enter 0.28s ease-out both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Soft surface behind the alerts banner. */
+@utility hero-surface {
+  background-image: var(--gradient-hero);
+}
+
+/* Thin gradient outline used by the qualification matcher. */
+@utility smart-ring {
+  background-image: var(--gradient-smart);
+}
+
+/* Paints a map outline (set --map to its url) in the current background colour. */
+@utility map-mask {
+  mask-image: var(--map);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
 }
