@@ -1,4 +1,5 @@
 import { Check, ChevronRight, History, Loader2 } from "lucide-react";
+import type { ReactNode } from "react";
 import { AnswerSheet } from "@/components/marks-calculator/answer-sheet";
 import { ResultView } from "@/components/marks-calculator/result-view";
 import { StateMap } from "@/components/state-map";
@@ -59,7 +60,7 @@ function detailsDone(exam: CalcExam, draft: Draft): boolean {
 
 function Stepper({ step }: { step: number }) {
   return (
-    <ol className="grid grid-cols-3 gap-2" aria-label="Steps">
+    <ol className="flex gap-2" aria-label="Steps">
       {STEPS.map((label, i) => {
         const n = i + 1;
         const state = n < step ? "done" : n === step ? "now" : "next";
@@ -68,7 +69,8 @@ function Stepper({ step }: { step: number }) {
             key={label}
             aria-current={state === "now" ? "step" : undefined}
             className={cn(
-              "flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold",
+              "flex min-w-0 items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold",
+              state === "now" ? "flex-1" : "sm:flex-1",
               state === "now" && "border-primary bg-accent text-primary",
               state === "done" && "border-border bg-card text-foreground",
               state === "next" && "border-border bg-card text-muted-foreground",
@@ -84,7 +86,9 @@ function Stepper({ step }: { step: number }) {
             >
               {state === "done" ? <Check className="size-3.5" /> : n}
             </span>
-            <span className="min-w-0 truncate">{label}</span>
+            <span className={cn("min-w-0 truncate", state !== "now" && "hidden sm:inline")}>
+              {label}
+            </span>
           </li>
         );
       })}
@@ -206,7 +210,7 @@ export function MarksCalculator({
   );
 }
 
-function Field({ n, label, children }: { n: number; label: string; children: React.ReactNode }) {
+function Field({ n, label, children }: { n: number; label: string; children: ReactNode }) {
   return (
     <div className="space-y-2">
       <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
