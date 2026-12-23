@@ -58,10 +58,10 @@ function detailsDone(exam: CalcExam, draft: Draft): boolean {
   );
 }
 
-function Stepper({ step }: { step: number }) {
+export function Stepper({ step, steps = STEPS }: { step: number; steps?: string[] }) {
   return (
     <ol className="flex gap-2" aria-label="Steps">
-      {STEPS.map((label, i) => {
+      {steps.map((label, i) => {
         const n = i + 1;
         const state = n < step ? "done" : n === step ? "now" : "next";
         return (
@@ -210,7 +210,7 @@ export function MarksCalculator({
   );
 }
 
-function Field({ n, label, children }: { n: number; label: string; children: ReactNode }) {
+export function Field({ n, label, children }: { n: number; label: string; children: ReactNode }) {
   return (
     <div className="space-y-2">
       <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
