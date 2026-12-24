@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as ExamTripPlannerRouteImport } from './routes/exam-trip-planner'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MarksCalculatorRouteImport } from './routes/marks-calculator'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
@@ -38,6 +39,11 @@ const ContactRoute = ContactRouteImport.update({
 const DisclaimerRoute = DisclaimerRouteImport.update({
   id: '/disclaimer',
   path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamTripPlannerRoute = ExamTripPlannerRouteImport.update({
+  id: '/exam-trip-planner',
+  path: '/exam-trip-planner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -76,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/exam-trip-planner': typeof ExamTripPlannerRoute
   '/login': typeof LoginRoute
   '/marks-calculator': typeof MarksCalculatorRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -88,6 +95,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/exam-trip-planner': typeof ExamTripPlannerRoute
   '/login': typeof LoginRoute
   '/marks-calculator': typeof MarksCalculatorRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -101,6 +109,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/exam-trip-planner': typeof ExamTripPlannerRoute
   '/login': typeof LoginRoute
   '/marks-calculator': typeof MarksCalculatorRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -115,6 +124,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/disclaimer'
+    | '/exam-trip-planner'
     | '/login'
     | '/marks-calculator'
     | '/privacy-policy'
@@ -127,6 +137,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/disclaimer'
+    | '/exam-trip-planner'
     | '/login'
     | '/marks-calculator'
     | '/privacy-policy'
@@ -139,6 +150,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/disclaimer'
+    | '/exam-trip-planner'
     | '/login'
     | '/marks-calculator'
     | '/privacy-policy'
@@ -152,6 +164,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   DisclaimerRoute: typeof DisclaimerRoute
+  ExamTripPlannerRoute: typeof ExamTripPlannerRoute
   LoginRoute: typeof LoginRoute
   MarksCalculatorRoute: typeof MarksCalculatorRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
@@ -188,6 +201,13 @@ declare module '@tanstack/react-router' {
       path: '/disclaimer'
       fullPath: '/disclaimer'
       preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exam-trip-planner': {
+      id: '/exam-trip-planner'
+      path: '/exam-trip-planner'
+      fullPath: '/exam-trip-planner'
+      preLoaderRoute: typeof ExamTripPlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -240,6 +260,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   DisclaimerRoute: DisclaimerRoute,
+  ExamTripPlannerRoute: ExamTripPlannerRoute,
   LoginRoute: LoginRoute,
   MarksCalculatorRoute: MarksCalculatorRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
