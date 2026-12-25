@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ExamBoard, type ScopeFilter, type ViewMode } from "@/components/exam-board";
 import { QualificationFinder } from "@/components/qualification-finder";
-import { AlertsBanner, FreeTools } from "@/components/quick-links";
+import { HomeSlides } from "@/components/home-slides";
+import { FreeTools } from "@/components/quick-links";
 import { SiteFooter } from "@/components/site-footer";
 import type { SectionId } from "@/lib/exam-rows";
 import { isDegreeOf, isQualLevel, type QualLevel, type Stream } from "@/lib/qualification";
@@ -93,7 +94,7 @@ function Index() {
   return (
     <>
       <main className="page-enter w-full flex-1 space-y-8 px-4 pt-6 sm:px-6 sm:pt-8 lg:px-10">
-        <AlertsBanner />
+        <HomeSlides />
         <FreeTools />
         <QualificationFinder
           qual={state.qual}

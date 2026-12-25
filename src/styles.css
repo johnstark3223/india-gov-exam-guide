@@ -37,6 +37,9 @@
   --color-warning-soft: var(--warning-soft);
   --shadow-card: var(--elev-card);
   --color-primary-glow: var(--primary-glow);
+  --color-footer: var(--footer);
+  --color-footer-foreground: var(--footer-foreground);
+  --color-footer-muted: var(--footer-muted);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -103,6 +106,9 @@
   --input: oklch(0.9 0.018 258);
   --ring: oklch(0.6 0.13 264);
   --primary-glow: oklch(0.62 0.15 285);
+  --footer: oklch(0.3 0.1 264);
+  --footer-foreground: oklch(0.99 0.003 255);
+  --footer-muted: oklch(0.86 0.04 260);
   --gradient-hero: linear-gradient(120deg, var(--card) 45%, var(--accent));
   --gradient-smart: linear-gradient(120deg, var(--primary), var(--primary-glow), var(--border));
   --success: oklch(0.47 0.12 155);

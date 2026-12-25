@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Calculator, Menu } from "lucide-react";
+import { Calculator, Menu, Route } from "lucide-react";
 import logo from "@/assets/govtexam-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,6 +14,7 @@ export const NAV = [
   { to: "/about", label: "About Us" },
   { to: "/contact", label: "Contact Us" },
   { to: "/marks-calculator", label: "Marks Calculator" },
+  { to: "/exam-trip-planner", label: "Trip Planner" },
 ] as const;
 
 export function Brand() {
@@ -31,7 +32,7 @@ export function SiteHeader() {
         <Brand />
         <div className="flex items-center justify-end gap-2 lg:gap-3">
           <nav
-            className="hidden items-center gap-0.5 rounded-full border border-border bg-background p-1 lg:flex"
+            className="hidden items-center gap-0.5 rounded-full border border-border bg-background p-1 xl:flex"
             aria-label="Main"
           >
             {NAV.map((n) => (
@@ -42,11 +43,12 @@ export function SiteHeader() {
                 className="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
               >
                 {n.to === "/marks-calculator" && <Calculator className="size-4" />}
+                {n.to === "/exam-trip-planner" && <Route className="size-4" />}
                 {n.label}
               </Link>
             ))}
           </nav>
-          <span className="hidden h-6 w-px bg-border lg:block" aria-hidden />
+          <span className="hidden h-6 w-px bg-border xl:block" aria-hidden />
           <nav className="flex items-center gap-2" aria-label="Account">
             <Button asChild variant="ghost" size="sm">
               <Link to="/login">Login</Link>
@@ -57,11 +59,11 @@ export function SiteHeader() {
           </nav>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="icon" className="lg:hidden" aria-label="Menu">
+              <Button variant="outline" size="icon" className="xl:hidden" aria-label="Menu">
                 <Menu className="size-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-48">
+            <DropdownMenuContent align="end" className="w-52">
               {NAV.map((n) => (
                 <DropdownMenuItem key={n.to} asChild>
                   <Link to={n.to}>{n.label}</Link>

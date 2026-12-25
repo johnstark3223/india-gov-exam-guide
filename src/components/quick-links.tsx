@@ -1,18 +1,13 @@
 import {
   ArrowUpRight,
-  BellRing,
   FileImage,
   FileSpreadsheet,
   Files,
   ImageDown,
-  MessageCircle,
   Minimize2,
   Scaling,
-  Send,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import alerts from "@/assets/exam-alerts.webp.asset.json";
-import { TELEGRAM_URL, WHATSAPP_URL } from "@/components/social-links";
 
 // Free outside tools people need while filling forms. Open in a new tab.
 const TOOLS: { name: string; use: string; href: string; icon: ReactNode }[] = [
@@ -53,59 +48,6 @@ const TOOLS: { name: string; use: string; href: string; icon: ReactNode }[] = [
     icon: <FileSpreadsheet className="size-5" />,
   },
 ];
-
-const JOIN =
-  "inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold shadow-card transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-
-export function AlertsBanner() {
-  return (
-    <section
-      aria-label="Exam alerts"
-      className="hero-surface grid items-center gap-6 overflow-hidden rounded-2xl border border-border p-6 shadow-card sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] lg:px-12"
-    >
-      <div className="min-w-0">
-        <p className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-primary">
-          <BellRing className="size-3.5" />
-          Free exam alerts
-        </p>
-        <h2 className="mt-4 max-w-2xl text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
-          Never miss a government exam date <span className="text-primary">again.</span>
-        </h2>
-        <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
-          New forms, admit cards, answer keys and results reach your phone the day they come out.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noreferrer"
-            className={`${JOIN} bg-success text-primary-foreground hover:bg-success/90`}
-          >
-            <MessageCircle className="size-4 shrink-0" />
-            Join WhatsApp
-          </a>
-          <a
-            href={TELEGRAM_URL}
-            target="_blank"
-            rel="noreferrer"
-            className={`${JOIN} bg-primary text-primary-foreground hover:bg-primary/90`}
-          >
-            <Send className="size-4 shrink-0" />
-            Join Telegram
-          </a>
-        </div>
-      </div>
-      <img
-        src={alerts.url}
-        alt=""
-        width={960}
-        height={720}
-        fetchPriority="high"
-        className="mx-auto h-auto w-56 rounded-2xl sm:w-64 md:w-72 lg:w-80"
-      />
-    </section>
-  );
-}
 
 export function FreeTools() {
   return (
